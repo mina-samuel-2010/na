@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Narmin Adel — NA Design Studio · Sharjah, UAE</title>
+<meta name="description" content="Narmin Adel — Creative Director & Brand Designer based in Sharjah, UAE. Founder of NA Design Studio."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600;1,700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css"/>
+<style>
+:root{--ink:#060606;--paper:#f7f3ec;--gold:#b8973a;--gold2:#d4af5a;--dim:#5a5040;--line:rgba(184,151,58,.15);--red:#b03a2e;--w:clamp(1.2rem,5vw,6rem)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px}
+body{background:var(--ink);color:var(--paper);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none}
+#cur{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--gold2);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .15s,height .15s}
+#cur2{position:fixed;width:36px;height:36px;border:1.5px solid rgba(184,151,58,.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+#cur.big{width:54px;height:54px;background:rgba(184,151,58,.08);border:1px solid var(--gold)}
+#cur2.big{opacity:0}
+#grain{position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.04'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:9500;width:0;transition:width .08s linear}
+#loader{position:fixed;inset:0;background:var(--ink);z-index:9200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.load-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,12vw,10rem);font-weight:700;font-style:italic;letter-spacing:-3px;overflow:hidden;line-height:1}
+.load-logo .l{display:inline-block;transform:translateY(105%);animation:lup .9s cubic-bezier(.16,1,.3,1) forwards}
+.load-logo .l:nth-child(2){animation-delay:.09s;color:var(--gold)}
+.load-logo .l:nth-child(3){animation-delay:.18s}
+.load-bar{width:180px;height:1px;background:rgba(255,255,255,.07)}
+.load-fill{height:1px;background:var(--gold);width:0;animation:lfill 2.2s cubic-bezier(.77,0,.18,1) forwards}
+.load-num{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--dim);letter-spacing:.4em}
+@keyframes lup{to{transform:translateY(0)}}
+@keyframes lfill{to{width:100%}}
+#loader.out{animation:lout .75s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes lout{to{transform:translateY(-100%)}}
+#nav{position:fixed;top:0;left:0;right:0;z-index:8000;padding:1.8rem var(--w);display:flex;align-items:center;justify-content:space-between;transition:background .4s,padding .4s}
+#nav.scrolled{background:rgba(6,6,6,.9);backdrop-filter:blur(20px);padding:1.1rem var(--w);border-bottom:1px solid var(--line)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;font-style:italic;color:var(--paper);text-decoration:none;letter-spacing:-.5px}
+.nav-logo em{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-links a{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,243,236,.55);text-decoration:none;transition:color .3s;position:relative;font-weight:600}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .4s cubic-bezier(.16,1,.3,1)}
+.nav-links a:hover{color:var(--paper)}
+.nav-links a:hover::after{width:100%}
+.nav-btn{font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);padding:.65rem 1.5rem;text-decoration:none;transition:color .3s;position:relative;overflow:hidden}
+.nav-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-105%);transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:-1}
+.nav-btn:hover{color:var(--ink)}
+.nav-btn:hover::before{transform:translateX(0)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--paper);transition:all .4s cubic-bezier(.16,1,.3,1);transform-origin:center}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+#mmenu{position:fixed;inset:0;background:var(--ink);z-index:7500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateX(105%);transition:transform .65s cubic-bezier(.16,1,.3,1)}
+#mmenu.open{transform:translateX(0)}
+#mmenu a{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,9vw,5rem);font-weight:700;font-style:italic;color:var(--paper);text-decoration:none;opacity:0;transform:translateY(30px);transition:color .3s,opacity .5s,transform .5s}
+#mmenu.open a{opacity:1;transform:translateY(0)}
+#mmenu.open a:nth-child(1){transition-delay:.1s}
+#mmenu.open a:nth-child(2){transition-delay:.16s}
+#mmenu.open a:nth-child(3){transition-delay:.22s}
+#mmenu.open a:nth-child(4){transition-delay:.28s}
+#mmenu.open a:nth-child(5){transition-delay:.34s}
+#mmenu a:hover{color:var(--gold)}
+[data-scroll-container]{overflow:hidden}
+section{position:relative;overflow:hidden}
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--w) 8vh;background:var(--ink)}
+.h-orb1{position:absolute;top:-15%;right:-8%;width:65vw;height:65vw;max-width:800px;max-height:800px;background:radial-gradient(circle,rgba(184,151,58,.08) 0%,transparent 68%);pointer-events:none}
+.h-orb2{position:absolute;bottom:-10%;left:-8%;width:55vw;height:55vw;max-width:650px;max-height:650px;background:radial-gradient(circle,rgba(176,58,46,.05) 0%,transparent 65%);pointer-events:none}
+.h-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(184,151,58,.022) 0px,rgba(184,151,58,.022) 1px,transparent 1px,transparent 80px),repeating-linear-gradient(90deg,rgba(184,151,58,.022) 0px,rgba(184,151,58,.022) 1px,transparent 1px,transparent 80px)}
+.h-tag{font-family:'JetBrains Mono',monospace;font-size:.63rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:.9rem;opacity:0;transform:translateY(20px)}
+.h-tag .tl{width:45px;height:1px;background:var(--gold)}
+.h-name{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,11.5vw,13rem);font-weight:300;line-height:.88;letter-spacing:-4px}
+.h-word{display:block;overflow:hidden}
+.h-word span{display:block;transform:translateY(108%)}
+.h-bold{font-weight:700}
+.h-ital{font-style:italic;color:var(--gold)}
+.h-out{font-weight:700;-webkit-text-stroke:1px rgba(247,243,236,.18);color:transparent}
+.h-role{position:absolute;right:var(--w);bottom:11vh;text-align:right}
+.h-role p{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);line-height:2.2}
+.h-role .hl{color:var(--gold)}
+.h-scroll{position:absolute;left:var(--w);bottom:3.5rem;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);writing-mode:vertical-rl;display:flex;align-items:center;gap:.8rem}
+.h-scroll::before{content:'';width:1px;height:50px;background:linear-gradient(transparent,var(--gold));animation:sp 2.2s ease-in-out infinite}
+@keyframes sp{0%,100%{height:25px;opacity:.3}50%{height:55px;opacity:1}}
+.h-cta{margin-top:3rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;opacity:0;transform:translateY(30px)}
+.cta-main{display:inline-flex;align-items:center;gap:.8rem;background:var(--gold);color:var(--ink);padding:1.05rem 2.3rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;font-weight:700;transition:transform .3s,box-shadow .3s}
+.cta-main:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(184,151,58,.3)}
+.cta-ghost{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,243,236,.45);text-decoration:none;display:flex;align-items:center;gap:.5rem;transition:color .3s,gap .3s}
+.cta-ghost:hover{color:var(--paper);gap:1rem}
+.mq-wrap{background:var(--gold);padding:.85rem 0;overflow:hidden}
+.mq-row{display:flex;width:max-content;animation:mq 18s linear infinite}
+.mq-row span{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);padding:0 2rem;white-space:nowrap}
+.mq-row .dot{color:rgba(0,0,0,.28)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(55px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.fl{transform:translateX(-55px)}
+.rv.fr{transform:translateX(55px)}
+.rv.zm{transform:scale(.86)}
+.rv.vis{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.rv.d4{transition-delay:.4s}.rv.d5{transition-delay:.5s}
+.s-lbl{font-family:'JetBrains Mono',monospace;font-size:.63rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;display:flex;align-items:center;gap:.9rem}
+.s-lbl::before{content:'';width:28px;height:1px;background:var(--gold)}
+.s-ttl{font-family:'Cormorant Garamond',serif;font-size:clamp(2.3rem,5vw,5.5rem);font-weight:700;line-height:1;letter-spacing:-2px;margin-bottom:1.3rem}
+.s-ttl em{font-style:italic;color:var(--gold)}
+#about{padding:13vh var(--w)}
+.ab-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:8vw;align-items:start;margin-top:4rem}
+.ab-left{display:flex;flex-direction:column;gap:2.5rem;padding-top:1rem}
+.ab-sig{font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,12vw,11rem);font-weight:700;font-style:italic;line-height:.85;letter-spacing:-4px;-webkit-text-stroke:1px rgba(184,151,58,.2);color:transparent;user-select:none}
+.ab-divider{height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.ab-quote{font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-style:italic;color:rgba(247,243,236,.32);line-height:1.72;max-width:300px}
+.ab-tag{font-family:'JetBrains Mono',monospace;font-size:.63rem;letter-spacing:.32em;text-transform:uppercase;color:var(--dim);line-height:2.3}
+.ab-tag .hl{color:var(--gold)}
+.ab-desc{color:rgba(247,243,236,.52);font-size:.97rem;line-height:1.87;margin-bottom:1.2rem}
+.ab-info{margin-top:1.8rem;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.ai-k{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.ai-v{font-size:.9rem;color:var(--paper)}
+.stats-row{margin-top:2.8rem;padding-top:2.3rem;border-top:1px solid var(--line);display:flex;gap:3rem;flex-wrap:wrap}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;font-style:italic;color:var(--gold);line-height:1}
+.stat-l{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:.28rem}
+#services{padding:13vh var(--w);background:#050505}
+.svc-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:5rem;flex-wrap:wrap;gap:2rem}
+.svc-note{max-width:270px;font-size:.84rem;color:var(--dim);line-height:1.75}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.svc-card{background:#050505;padding:2.4rem 2rem;position:relative;overflow:hidden;transition:background .4s}
+.svc-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0 0,rgba(184,151,58,.07) 0%,transparent 55%);opacity:0;transition:opacity .4s}
+.svc-card:hover{background:#0b0b0b}
+.svc-card:hover::before{opacity:1}
+.svc-n{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--gold);letter-spacing:.28em;margin-bottom:1.8rem;display:block}
+.svc-icon{font-size:1.5rem;margin-bottom:1.1rem;display:block;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.svc-card:hover .svc-icon{transform:scale(1.3) rotate(-6deg)}
+.svc-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;margin-bottom:.7rem;line-height:1.2}
+.svc-card p{color:var(--dim);font-size:.82rem;line-height:1.78}
+.svc-tags{margin-top:1.3rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(184,151,58,.18);color:rgba(184,151,58,.65);padding:.22rem .6rem;transition:all .3s}
+.svc-card:hover .chip{border-color:rgba(184,151,58,.45);color:var(--gold)}
+#work{padding:13vh var(--w)}
+.work-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem}
+.proj-list{display:flex;flex-direction:column}
+.proj{display:grid;grid-template-columns:65px 1fr auto auto;align-items:center;gap:2.5rem;padding:1.8rem 0;border-bottom:1px solid var(--line);cursor:none;position:relative;overflow:hidden;transition:padding .5s cubic-bezier(.16,1,.3,1)}
+.proj::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .65s cubic-bezier(.16,1,.3,1)}
+.proj:hover::after{width:100%}
+.proj:hover{padding-left:1.5rem}
+.proj-n{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--dim);letter-spacing:.2em}
+.proj-info h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.2vw,2rem);font-weight:700;transition:color .3s;line-height:1.1}
+.proj:hover .proj-info h3{color:var(--gold)}
+.proj-info .cat{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--dim);margin-top:.25rem;letter-spacing:.1em;text-transform:uppercase}
+.proj-chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.proj-yr{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--dim);text-align:right;white-space:nowrap}
+#pv{position:fixed;pointer-events:none;z-index:1500;width:270px;height:170px;overflow:hidden;opacity:0;transform:scale(.78) rotate(-2deg);transition:opacity .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+#pv.show{opacity:1;transform:scale(1) rotate(0)}
+#pvi{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem}
+.par-wrap{padding:5vh 0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.par-row{display:flex;gap:5rem;white-space:nowrap}
+.par-row span{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6rem);font-weight:700;font-style:italic;color:rgba(247,243,236,.025)}
+.par-row span.s{-webkit-text-stroke:1px rgba(184,151,58,.1);color:transparent}
+#process{padding:13vh var(--w);background:#050505}
+.proc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:4.5rem;align-items:start}
+.proc-steps{display:flex;flex-direction:column}
+.proc-step{display:flex;gap:2rem;padding:2rem;border:1px solid transparent;border-bottom-color:var(--line);transition:border-color .4s,background .4s,transform .45s cubic-bezier(.16,1,.3,1)}
+.proc-step:hover{border-color:rgba(184,151,58,.2);background:rgba(184,151,58,.025);transform:translateX(12px)}
+.proc-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;font-style:italic;color:rgba(184,151,58,.12);line-height:1;flex-shrink:0;min-width:2.4rem;transition:color .4s}
+.proc-step:hover .proc-num{color:rgba(184,151,58,.45)}
+.proc-body h3{font-family:'Cormorant Garamond',serif;font-size:1.28rem;font-weight:700;margin-bottom:.45rem}
+.proc-body p{color:var(--dim);font-size:.83rem;line-height:1.78}
+.sk-title{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.3rem}
+.sk-cloud{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:2.8rem}
+.sk{padding:.48rem .95rem;border:1px solid rgba(255,255,255,.08);font-size:.76rem;color:var(--paper);transition:all .35s;position:relative;overflow:hidden}
+.sk::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-105%);transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:0}
+.sk span{position:relative;z-index:1;transition:color .3s}
+.sk:hover{border-color:var(--gold)}
+.sk:hover::before{transform:translateX(0)}
+.sk:hover span{color:var(--ink)}
+.sk.hi{border-color:rgba(184,151,58,.28);color:var(--gold)}
+.avail-box{border:1px solid rgba(184,151,58,.18);padding:1.8rem;background:rgba(184,151,58,.025)}
+.avail-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3cb371;margin-right:.65rem;animation:ap 2s infinite}
+@keyframes ap{0%,100%{box-shadow:0 0 0 0 rgba(60,179,113,.4)}50%{box-shadow:0 0 0 7px transparent}}
+.avail-txt{font-size:.88rem}
+.avail-sub{font-size:.8rem;color:var(--dim);line-height:1.75;margin-top:.7rem}
+#testimonials{padding:13vh var(--w)}
+.ttrack-wrap{overflow:hidden;margin:2.5rem calc(-1 * var(--w)) 0}
+.ttrack{display:flex;gap:1.4rem;animation:tt 28s linear infinite;width:max-content;padding:0 var(--w)}
+.ttrack:hover{animation-play-state:paused}
+@keyframes tt{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tcard{width:350px;flex-shrink:0;border:1px solid var(--line);background:#080808;padding:2.1rem;transition:border-color .4s}
+.tcard:hover{border-color:rgba(184,151,58,.28)}
+.tcard-q{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;line-height:1.72;color:rgba(247,243,236,.78);margin-bottom:1.4rem;position:relative;padding-left:1.1rem}
+.tcard-q::before{content:'"';position:absolute;left:0;top:-.2rem;font-size:1.7rem;color:var(--gold);line-height:1}
+.tcard-auth{display:flex;align-items:center;gap:.75rem}
+.tcard-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--red));display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;color:var(--ink);flex-shrink:0}
+.tcard-name{font-size:.84rem;font-weight:600}
+.tcard-role{font-size:.7rem;color:var(--dim)}
+#apply{padding:14vh var(--w);background:#050505;position:relative;overflow:hidden}
+.apply-orb{position:absolute;inset:0;background:radial-gradient(ellipse 65% 60% at 50% 50%,rgba(184,151,58,.045) 0%,transparent 68%);pointer-events:none}
+.apply-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:start}
+.apply-left h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.3rem,5vw,5rem);font-weight:700;line-height:1;letter-spacing:-2px;margin-bottom:1.3rem}
+.apply-left h2 em{font-style:italic;color:var(--gold)}
+.apply-left p{color:var(--dim);font-size:.93rem;line-height:1.82;max-width:360px;margin-bottom:2.3rem}
+.cl-list{display:flex;flex-direction:column;gap:.9rem}
+.cl{display:flex;align-items:center;gap:.9rem;color:var(--paper);text-decoration:none;font-size:.88rem;transition:color .3s}
+.cl:hover{color:var(--gold)}
+.cl .ci{width:38px;height:38px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.88rem;flex-shrink:0;transition:border-color .3s,background .3s}
+.cl:hover .ci{border-color:var(--gold);background:rgba(184,151,58,.07)}
+.aform{display:flex;flex-direction:column;gap:1.3rem}
+.aform .row{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.fg{position:relative}
+.fg input,.fg textarea,.fg select{width:100%;background:rgba(255,255,255,.025);border:none;border-bottom:1px solid rgba(255,255,255,.1);color:var(--paper);font-family:'Syne',sans-serif;font-size:.88rem;padding:.95rem 0;outline:none;transition:border-color .3s;resize:none;-webkit-appearance:none}
+.fg select option{background:var(--ink)}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-bottom-color:var(--gold)}
+.fg label{position:absolute;top:.95rem;left:0;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);pointer-events:none;transition:top .3s,font-size .3s,color .3s}
+.fg input:focus~label,.fg input:not(:placeholder-shown)~label,.fg textarea:focus~label,.fg textarea:not(:placeholder-shown)~label,.fg select:focus~label{top:-.55rem;font-size:.52rem;color:var(--gold)}
+.sub-wrap{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
+.sub-btn{background:var(--gold);color:var(--ink);border:none;padding:1.05rem 2.4rem;cursor:none;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;transition:transform .3s,box-shadow .3s}
+.sub-btn:hover{transform:translateY(-3px);box-shadow:0 18px 45px rgba(184,151,58,.28)}
+.sub-note{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.14em;color:var(--dim)}
+#ty{display:none;position:fixed;inset:0;background:var(--ink);z-index:9100;align-items:center;justify-content:center;flex-direction:column;gap:1.8rem;text-align:center;padding:4rem var(--w)}
+#ty.show{display:flex}
+.ty-icon{font-size:3.5rem;animation:tyb .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes tyb{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.ty-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,7vw,5.5rem);font-weight:700;font-style:italic;color:var(--gold)}
+.ty-sub{color:var(--dim);font-size:.95rem;line-height:1.82;max-width:460px}
+.ty-back{display:inline-flex;align-items:center;gap:.75rem;background:var(--gold);color:var(--ink);padding:1rem 2.2rem;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;cursor:none;border:none;transition:transform .3s}
+.ty-back:hover{transform:translateY(-3px)}
+.ty-pts{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+footer{padding:2.8rem var(--w);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem}
+.ft-l{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.ft-c a{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;font-style:italic;color:var(--paper);text-decoration:none}
+.ft-c a em{color:var(--gold)}
+.ft-r{display:flex;justify-content:flex-end;gap:1.6rem}
+.ft-r a{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .3s}
+.ft-r a:hover{color:var(--gold)}
+.ft-credit{grid-column:1/-1;text-align:center;padding-top:1.4rem;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(90,80,64,.45)}
+.ft-credit a{color:var(--gold);text-decoration:none;transition:opacity .3s}
+.ft-credit a:hover{opacity:.7}
+#stt{position:fixed;bottom:2.2rem;right:2.2rem;width:45px;height:45px;background:var(--gold);color:var(--ink);border:none;cursor:none;display:flex;align-items:center;justify-content:center;font-size:1rem;z-index:5000;opacity:0;transform:translateY(15px);transition:opacity .4s,transform .4s}
+#stt.show{opacity:1;transform:translateY(0)}
+#stt:hover{background:var(--gold2)}
+@media(max-width:960px){.ab-grid{grid-template-columns:1fr;gap:3rem}.svc-grid{grid-template-columns:1fr 1fr}.proc-grid{grid-template-columns:1fr}.apply-grid{grid-template-columns:1fr}footer{grid-template-columns:1fr 1fr}.ft-c{display:none}}
+@media(max-width:680px){.nav-links,.nav-btn{display:none}.hamburger{display:flex}.svc-grid{grid-template-columns:1fr}.proj{grid-template-columns:50px 1fr}.proj-chips,.proj-yr{display:none}.aform .row{grid-template-columns:1fr}footer{grid-template-columns:1fr;text-align:center}.ft-r{justify-content:center}.ab-info{grid-template-columns:1fr}.stats-row{gap:1.5rem}.h-role{display:none}}
+@media(max-width:420px){:root{--w:1.2rem}}
+</style>
+</head>
+<body>
+<div id="grain"></div>
+<div id="progress"></div>
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<div id="loader">
+  <div class="load-logo"><span class="l">N</span><span class="l">A</span><span class="l">.</span></div>
+  <div class="load-bar"><div class="load-fill"></div></div>
+  <div class="load-num" id="lnum">0%</div>
+</div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">NA<em>.</em></a>
+  <div class="nav-links">
+    <a href="#about" class="sa">About</a>
+    <a href="#services" class="sa">Services</a>
+    <a href="#work" class="sa">Work</a>
+    <a href="#process" class="sa">Process</a>
+    <a href="#apply" class="sa">Contact</a>
+  </div>
+  <a href="#apply" class="nav-btn sa">Let's Work</a>
+  <button class="hamburger" id="ham" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div id="mmenu">
+  <a href="#about" class="mm">About</a>
+  <a href="#services" class="mm">Services</a>
+  <a href="#work" class="mm">Work</a>
+  <a href="#process" class="mm">Process</a>
+  <a href="#apply" class="mm">Contact</a>
+</div>
+
+<div id="ty">
+  <div class="ty-pts" id="typts"></div>
+  <div class="ty-icon">✦</div>
+  <div class="ty-title">Message Received!</div>
+  <p class="ty-sub">Thank you for reaching out. Narmin will personally review your message and get back to you within 48 hours. Looking forward to creating something remarkable together.</p>
+  <button class="ty-back" onclick="hideTY()">&#8592; Back to Portfolio</button>
+</div>
+
+<div id="sc" data-scroll-container>
+
+  <section id="hero" data-scroll-section>
+    <div class="h-orb1" data-scroll data-scroll-speed="-1.5"></div>
+    <div class="h-orb2" data-scroll data-scroll-speed="1.2"></div>
+    <div class="h-grid"></div>
+    <div class="h-tag" id="htag">
+      <span class="tl"></span>
+      Creative Director &amp; Brand Designer
+      <span style="color:var(--dim)">&#183;</span>
+      Sharjah, UAE
+    </div>
+    <div class="h-name">
+      <div class="h-word"><span id="hw1" class="h-bold">Narmin</span></div>
+      <div class="h-word"><span id="hw2" class="h-ital">Adel</span></div>
+      <div class="h-word"><span id="hw3" class="h-out">Studio.</span></div>
+    </div>
+    <div class="h-cta" id="hcta">
+      <a href="#work" class="cta-main sa">View Work &#8594;</a>
+      <a href="#apply" class="cta-ghost sa">Start a Project &#8599;</a>
+    </div>
+    <div class="h-role">
+      <p>Founder &#183; <span class="hl">NA Design Studio</span></p>
+      <p>Brand &#183; UI/UX &#183; Motion</p>
+      <p>Available for <span class="hl">2025 Projects</span></p>
+    </div>
+    <div class="h-scroll" data-scroll data-scroll-speed="2">Scroll</div>
+  </section>
+
+  <div class="mq-wrap" data-scroll-section>
+    <div class="mq-row">
+      <span>Brand Identity</span><span class="dot">&#10022;</span>
+      <span>UI/UX Design</span><span class="dot">&#10022;</span>
+      <span>Motion Graphics</span><span class="dot">&#10022;</span>
+      <span>Art Direction</span><span class="dot">&#10022;</span>
+      <span>Visual Strategy</span><span class="dot">&#10022;</span>
+      <span>Web Design</span><span class="dot">&#10022;</span>
+      <span>Social Media</span><span class="dot">&#10022;</span>
+      <span>Brand Identity</span><span class="dot">&#10022;</span>
+      <span>UI/UX Design</span><span class="dot">&#10022;</span>
+      <span>Motion Graphics</span><span class="dot">&#10022;</span>
+      <span>Art Direction</span><span class="dot">&#10022;</span>
+      <span>Visual Strategy</span><span class="dot">&#10022;</span>
+      <span>Web Design</span><span class="dot">&#10022;</span>
+      <span>Social Media</span><span class="dot">&#10022;</span>
+    </div>
+  </div>
+
+  <section id="about" data-scroll-section>
+    <div class="s-lbl rv">About</div>
+    <div class="ab-grid">
+      <div class="ab-left rv zm">
+        <div class="ab-sig">NA</div>
+        <div class="ab-divider"></div>
+        <div class="ab-quote">"Design is not just what it looks like — it's how it works, how it feels, how it communicates."</div>
+        <div class="ab-tag">
+          <span>Founder &#183; <span class="hl">NA Design Studio</span></span>
+          <span>Based in <span class="hl">Sharjah, UAE</span></span>
+          <span>7+ Years of Creative Excellence</span>
+        </div>
+      </div>
+      <div>
+        <h2 class="s-ttl rv">Designing with<br><em>Purpose</em> &amp;<br>Precision</h2>
+        <p class="ab-desc rv d1">I'm Narmin Adel — Creative Director and founder of NA Design Studio, based in Sharjah, UAE. I craft brand identities and digital experiences that don't just look stunning, but drive real results.</p>
+        <p class="ab-desc rv d2">Every project begins with deep research and strategic thinking, ending with a solution that's both visually powerful and commercially effective.</p>
+        <div class="ab-info rv d3">
+          <div><div class="ai-k">Location</div><div class="ai-v">Sharjah, UAE</div></div>
+          <div><div class="ai-k">Specialty</div><div class="ai-v">Brand Identity &amp; UI/UX</div></div>
+          <div><div class="ai-k">Phone</div><div class="ai-v">+971 50 000 0000</div></div>
+          <div><div class="ai-k">Email</div><div class="ai-v">hello@nadesignstudio.ae</div></div>
+        </div>
+        <div class="stats-row rv d4">
+          <div><div class="stat-n" data-cnt="50">0</div><div class="stat-l">Projects</div></div>
+          <div><div class="stat-n" data-cnt="30">0</div><div class="stat-l">Clients</div></div>
+          <div><div class="stat-n" data-cnt="7">0</div><div class="stat-l">Years</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" data-scroll-section>
+    <div class="svc-hdr">
+      <div>
+        <div class="s-lbl rv">What I Do</div>
+        <h2 class="s-ttl rv">Services &amp;<br><em>Expertise</em></h2>
+      </div>
+      <p class="svc-note rv fr">End-to-end creative solutions crafted to elevate your brand across every touchpoint — digital and physical.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card rv zm d1"><span class="svc-n">01</span><span class="svc-icon">&#9672;</span><h3>Brand Identity</h3><p>Complete visual identity systems — logos, color systems, typography &amp; brand guidelines that define how you're remembered.</p><div class="svc-tags"><span class="chip">Logo</span><span class="chip">Guidelines</span><span class="chip">Stationery</span></div></div>
+      <div class="svc-card rv zm d2"><span class="svc-n">02</span><span class="svc-icon">&#11041;</span><h3>UI/UX Design</h3><p>User-centered digital interfaces balancing aesthetic excellence with flawless functionality — wireframe to pixel-perfect.</p><div class="svc-tags"><span class="chip">Web Design</span><span class="chip">Apps</span><span class="chip">Figma</span></div></div>
+      <div class="svc-card rv zm d3"><span class="svc-n">03</span><span class="svc-icon">&#10022;</span><h3>Motion &amp; Animation</h3><p>Bringing brands to life through purposeful motion — social content, explainer videos, and animated brand assets.</p><div class="svc-tags"><span class="chip">After Effects</span><span class="chip">Lottie</span><span class="chip">GSAP</span></div></div>
+      <div class="svc-card rv zm d1"><span class="svc-n">04</span><span class="svc-icon">&#9638;</span><h3>Creative Direction</h3><p>Strategic visual oversight for campaigns and brand moments that demand a cohesive and memorable creative vision.</p><div class="svc-tags"><span class="chip">Art Direction</span><span class="chip">Campaign</span></div></div>
+      <div class="svc-card rv zm d2"><span class="svc-n">05</span><span class="svc-icon">&#9711;</span><h3>Print &amp; Packaging</h3><p>Tangible brand experiences — stationery, packaging, editorial layouts and all printed collateral that leaves a lasting impression.</p><div class="svc-tags"><span class="chip">Packaging</span><span class="chip">Print</span><span class="chip">Editorial</span></div></div>
+      <div class="svc-card rv zm d3"><span class="svc-n">06</span><span class="svc-icon">&#10216;&#10217;</span><h3>Social Media Design</h3><p>Scroll-stopping visual content and consistent design systems that strengthen brand recognition across every platform.</p><div class="svc-tags"><span class="chip">Instagram</span><span class="chip">Content</span><span class="chip">Templates</span></div></div>
+    </div>
+  </section>
+
+  <section id="work" data-scroll-section>
+    <div class="work-hdr">
+      <div>
+        <div class="s-lbl rv">Portfolio</div>
+        <h2 class="s-ttl rv">Selected <em>Work</em></h2>
+      </div>
+      <a href="#apply" class="cta-ghost rv fr sa">All Projects &#8599;</a>
+    </div>
+    <div class="proj-list">
+      <div class="proj rv d1" data-p="1"><div class="proj-n">001</div><div class="proj-info"><h3>Zara Wellness — Brand Identity</h3><div class="cat">Branding &#183; Visual Identity &#183; Packaging</div></div><div class="proj-chips"><span class="chip">Logo</span><span class="chip">Brand System</span></div><div class="proj-yr">2024</div></div>
+      <div class="proj rv d2" data-p="2"><div class="proj-n">002</div><div class="proj-info"><h3>Maadi Kitchen — Restaurant Rebrand</h3><div class="cat">Branding &#183; Print &#183; Social Media</div></div><div class="proj-chips"><span class="chip">Rebrand</span><span class="chip">Menu Design</span></div><div class="proj-yr">2024</div></div>
+      <div class="proj rv d3" data-p="3"><div class="proj-n">003</div><div class="proj-info"><h3>Apex Real Estate — Digital Platform</h3><div class="cat">UI/UX Design &#183; Web &#183; Prototype</div></div><div class="proj-chips"><span class="chip">UI Design</span><span class="chip">Prototype</span></div><div class="proj-yr">2023</div></div>
+      <div class="proj rv d4" data-p="4"><div class="proj-n">004</div><div class="proj-info"><h3>Luna Cosmetics — Campaign Direction</h3><div class="cat">Art Direction &#183; Motion &#183; Social</div></div><div class="proj-chips"><span class="chip">Campaign</span><span class="chip">Motion</span></div><div class="proj-yr">2023</div></div>
+      <div class="proj rv d5" data-p="5"><div class="proj-n">005</div><div class="proj-info"><h3>The Edit Magazine — Editorial Design</h3><div class="cat">Editorial &#183; Print &#183; Typography</div></div><div class="proj-chips"><span class="chip">Editorial</span><span class="chip">Typography</span></div><div class="proj-yr">2022</div></div>
+    </div>
+    <div id="pv"><div id="pvi"></div></div>
+  </section>
+
+  <div class="par-wrap" data-scroll-section>
+    <div class="par-row" data-scroll data-scroll-direction="horizontal" data-scroll-speed="-5">
+      <span>Design</span><span class="s">Strategy</span>
+      <span>Branding</span><span class="s">Digital</span>
+      <span>Visual</span><span class="s">Identity</span>
+      <span>Motion</span><span class="s">Creative</span>
+      <span>Design</span><span class="s">Strategy</span>
+    </div>
+  </div>
+
+  <section id="process" data-scroll-section>
+    <div class="s-lbl rv">How I Work</div>
+    <h2 class="s-ttl rv">My Creative <em>Process</em></h2>
+    <p style="color:var(--dim);max-width:460px;line-height:1.82;margin-top:-.3rem" class="rv d1">A structured yet flexible approach ensuring every project delivers both beauty and measurable results.</p>
+    <div class="proc-grid">
+      <div class="proc-steps">
+        <div class="proc-step rv fl d1"><div class="proc-num">01</div><div class="proc-body"><h3>Discovery &amp; Strategy</h3><p>Deep dive into your brand, audience, and goals. Research-backed strategy forms the foundation of everything we create.</p></div></div>
+        <div class="proc-step rv fl d2"><div class="proc-num">02</div><div class="proc-body"><h3>Concept &amp; Ideation</h3><p>Moodboards, sketches, and creative explorations to find the right visual territory before committing to execution.</p></div></div>
+        <div class="proc-step rv fl d3"><div class="proc-num">03</div><div class="proc-body"><h3>Design &amp; Refinement</h3><p>Crafting with meticulous detail. Collaborative iterations until every element is perfect and purposeful.</p></div></div>
+        <div class="proc-step rv fl d4"><div class="proc-num">04</div><div class="proc-body"><h3>Delivery &amp; Support</h3><p>Complete file handover, brand guidelines, and post-launch support to ensure your brand thrives.</p></div></div>
+      </div>
+      <div>
+        <div class="sk-title rv">Tools &amp; Technologies</div>
+        <div class="sk-cloud">
+          <div class="sk hi rv d1"><span>Figma</span></div><div class="sk hi rv d2"><span>Adobe Illustrator</span></div>
+          <div class="sk rv d3"><span>Photoshop</span></div><div class="sk rv d4"><span>After Effects</span></div>
+          <div class="sk hi rv d1"><span>Framer</span></div><div class="sk rv d2"><span>Webflow</span></div>
+          <div class="sk rv d3"><span>InDesign</span></div><div class="sk hi rv d4"><span>Spline</span></div>
+          <div class="sk rv d1"><span>Blender</span></div><div class="sk rv d2"><span>Premiere Pro</span></div>
+          <div class="sk rv d3"><span>Procreate</span></div><div class="sk rv d4"><span>Cinema 4D</span></div>
+        </div>
+        <div class="avail-box rv">
+          <p class="avail-txt"><span class="avail-dot"></span>Available for new projects</p>
+          <p class="avail-sub">Currently accepting select branding and UI/UX projects for 2025. Reach out to discuss your vision.</p>
+          <a href="#apply" class="cta-main sa" style="display:inline-flex;margin-top:1.4rem;font-size:.64rem">Book a Call &#8594;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" data-scroll-section>
+    <div class="s-lbl rv">Kind Words</div>
+    <h2 class="s-ttl rv">What Clients <em>Say</em></h2>
+    <div class="ttrack-wrap">
+      <div class="ttrack">
+        <div class="tcard"><p class="tcard-q">Working with Narmin completely transformed how our brand shows up in the world. The strategic thinking behind every design decision was outstanding.</p><div class="tcard-auth"><div class="tcard-av">SA</div><div><div class="tcard-name">Sarah Aly</div><div class="tcard-role">CEO, Zara Wellness</div></div></div></div>
+        <div class="tcard"><p class="tcard-q">Narmin has a rare ability to translate abstract ideas into stunning visuals. Our new identity increased brand recognition significantly within the first month.</p><div class="tcard-auth"><div class="tcard-av">MK</div><div><div class="tcard-name">Mohamed Kamal</div><div class="tcard-role">Founder, Apex Real Estate</div></div></div></div>
+        <div class="tcard"><p class="tcard-q">The rebrand was beyond what we imagined. Narmin truly understood our restaurant's soul and translated it into something beautiful and unforgettable.</p><div class="tcard-auth"><div class="tcard-av">LH</div><div><div class="tcard-name">Layla Hassan</div><div class="tcard-role">Owner, Maadi Kitchen</div></div></div></div>
+        <div class="tcard"><p class="tcard-q">Professional, creative, always on deadline. The campaign outperformed our previous ones by 3x on engagement. Truly exceptional creative work.</p><div class="tcard-auth"><div class="tcard-av">DF</div><div><div class="tcard-name">Dina Fathy</div><div class="tcard-role">Marketing Director, Luna Cosmetics</div></div></div></div>
+        <div class="tcard"><p class="tcard-q">Working with Narmin completely transformed how our brand shows up in the world. The strategic thinking behind every design decision was outstanding.</p><div class="tcard-auth"><div class="tcard-av">SA</div><div><div class="tcard-name">Sarah Aly</div><div class="tcard-role">CEO, Zara Wellness</div></div></div></div>
+        <div class="tcard"><p class="tcard-q">Narmin has a rare ability to translate abstract ideas into stunning visuals. Our new identity increased brand recognition significantly within the first month.</p><div class="tcard-auth"><div class="tcard-av">MK</div><div><div class="tcard-name">Mohamed Kamal</div><div class="tcard-role">Founder, Apex Real Estate</div></div></div></div>
+        <div class="tcard"><p class="tcard-q">The rebrand was beyond what we imagined. Narmin truly understood our restaurant's soul and translated it into something beautiful and unforgettable.</p><div class="tcard-auth"><div class="tcard-av">LH</div><div><div class="tcard-name">Layla Hassan</div><div class="tcard-role">Owner, Maadi Kitchen</div></div></div></div>
+        <div class="tcard"><p class="tcard-q">Professional, creative, always on deadline. The campaign outperformed our previous ones by 3x on engagement. Truly exceptional creative work.</p><div class="tcard-auth"><div class="tcard-av">DF</div><div><div class="tcard-name">Dina Fathy</div><div class="tcard-role">Marketing Director, Luna Cosmetics</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" data-scroll-section>
+    <div class="apply-orb"></div>
+    <div class="apply-grid">
+      <div class="apply-left">
+        <div class="s-lbl rv">Get In Touch</div>
+        <h2 class="rv">Let's Create<br><em>Together</em></h2>
+        <p class="rv d1">Have a project in mind? I'd love to hear about it. Fill out the form and I'll personally get back to you within 48 hours.</p>
+        <div class="cl-list rv d2">
+          <a href="tel:+971500000000" class="cl"><div class="ci">&#128222;</div>+971 50 000 0000</a>
+          <a href="mailto:hello@nadesignstudio.ae" class="cl"><div class="ci">&#9993;</div>hello@nadesignstudio.ae</a>
+          <a href="https://www.behance.net/" class="cl" target="_blank"><div class="ci">Be</div>Behance Portfolio</a>
+          <a href="https://www.instagram.com/" class="cl" target="_blank"><div class="ci">&#10022;</div>@nadesignstudio</a>
+          <a href="https://www.linkedin.com/" class="cl" target="_blank"><div class="ci">in</div>LinkedIn Profile</a>
+        </div>
+      </div>
+      <div class="rv fr d2">
+        <form class="aform" id="cform" onsubmit="return false">
+          <div class="row">
+            <div class="fg"><input type="text" id="fn" placeholder=" " required/><label for="fn">First Name *</label></div>
+            <div class="fg"><input type="text" id="ln" placeholder=" " required/><label for="ln">Last Name *</label></div>
+          </div>
+          <div class="fg"><input type="email" id="em" placeholder=" " required/><label for="em">Email Address *</label></div>
+          <div class="fg"><input type="tel" id="ph" placeholder=" "/><label for="ph">Phone Number (Optional)</label></div>
+          <div class="fg">
+            <select id="svc" required>
+              <option value="" disabled selected></option>
+              <option>Brand Identity Design</option>
+              <option>UI/UX Design</option>
+              <option>Motion &amp; Animation</option>
+              <option>Creative Direction</option>
+              <option>Print &amp; Packaging</option>
+              <option>Social Media Design</option>
+              <option>Other / Not Sure Yet</option>
+            </select>
+            <label for="svc">Service Needed *</label>
+          </div>
+          <div class="fg"><input type="text" id="bud" placeholder=" "/><label for="bud">Budget Range (Optional)</label></div>
+          <div class="fg"><textarea id="msg" rows="4" placeholder=" " required></textarea><label for="msg">Tell Me About Your Project *</label></div>
+          <div class="sub-wrap">
+            <button class="sub-btn" onclick="submitForm(event)">Send Application &#8594;</button>
+            <span class="sub-note">Replies within 48 hrs &#183; Confidential</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer data-scroll-section>
+    <div class="ft-l">&#169; 2025 NA Design Studio &#183; All Rights Reserved</div>
+    <div class="ft-c"><a href="#">NA<em>.</em></a></div>
+    <div class="ft-r">
+      <a href="#">Behance</a><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Dribbble</a>
+    </div>
+    <div class="ft-credit">
+      Designed &amp; Developed with &#10022; by <a href="https://mina-samuel-2010.github.io/Mina_Samuel/" target="_blank" rel="noopener">Mina Samuel</a>
+    </div>
+  </footer>
+
+</div>
+
+<button id="stt" onclick="goTop()" aria-label="Back to top">&#8593;</button>
+<script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// CURSOR
+var cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+var mx=window.innerWidth/2,my=window.innerHeight/2,cx=mx,cy=my;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
+(function loop(){
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  cx+=(mx-cx)*.09;cy+=(my-cy)*.09;
+  cur2.style.left=cx+'px';cur2.style.top=cy+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.proj,.svc-card,.proc-step').forEach(function(el){
+  el.addEventListener('mouseenter',function(){cur.classList.add('big');cur2.classList.add('big')});
+  el.addEventListener('mouseleave',function(){cur.classList.remove('big');cur2.classList.remove('big')});
+});
+
+// LOADER
+var pct=0;
+var lnum=document.getElementById('lnum');
+var li=setInterval(function(){
+  pct+=Math.random()*14+2;
+  if(pct>=100){pct=100;clearInterval(li);setTimeout(boot,350)}
+  lnum.textContent=Math.min(100,Math.round(pct))+'%';
+},90);
+
+function boot(){
+  var ld=document.getElementById('loader');
+  ld.classList.add('out');
+  setTimeout(function(){ld.style.display='none'},750);
+  initAll();
+  heroIn();
+}
+
+// HERO ENTRANCE
+function heroIn(){
+  var tl=gsap.timeline({delay:.15});
+  tl.to('#htag',{y:0,opacity:1,duration:1,ease:'power3.out'})
+    .to('#hw1',{y:'0%',duration:1.3,ease:'expo.out'},'-=.25')
+    .to('#hw2',{y:'0%',duration:1.3,ease:'expo.out'},'-=1.05')
+    .to('#hw3',{y:'0%',duration:1.3,ease:'expo.out'},'-=1.05')
+    .to('#hcta',{y:0,opacity:1,duration:1,ease:'power3.out'},'-=.65')
+    .to('.h-role',{x:0,opacity:1,duration:1,ease:'power3.out'},'-=.75')
+    .to('.h-scroll',{opacity:1,duration:.8},'-=.5');
+  gsap.set('.h-role',{x:30,opacity:0});
+  gsap.set('.h-scroll',{opacity:0});
+}
+
+// LOCOMOTIVE + GSAP
+var loco;
+function initAll(){
+  gsap.registerPlugin(ScrollTrigger);
+  loco=new LocomotiveScroll({
+    el:document.querySelector('[data-scroll-container]'),
+    smooth:true,multiplier:.82,lerp:.068,
+    smartphone:{smooth:true},tablet:{smooth:true,breakpoint:1024}
+  });
+  loco.on('scroll',ScrollTrigger.update);
+  ScrollTrigger.scrollerProxy('[data-scroll-container]',{
+    scrollTop:function(v){return arguments.length?loco.scrollTo(v,0,0):loco.scroll.instance.scroll.y},
+    getBoundingClientRect:function(){return{top:0,left:0,width:window.innerWidth,height:window.innerHeight}},
+    pinType:document.querySelector('[data-scroll-container]').style.transform?'transform':'fixed'
+  });
+
+  // SCROLL REVEALS - show on scroll down, hide on scroll up
+  document.querySelectorAll('.rv').forEach(function(el){
+    ScrollTrigger.create({
+      trigger:el,scroller:'[data-scroll-container]',start:'top 87%',
+      onEnter:function(){el.classList.add('vis')},
+      onLeaveBack:function(){el.classList.remove('vis')}
+    });
+  });
+
+  // HERO NAME ZOOM OUT ON SCROLL DOWN
+  gsap.to('.h-name',{
+    scale:.85,opacity:.1,
+    scrollTrigger:{trigger:'#hero',scroller:'[data-scroll-container]',
+      start:'top top',end:'75% top',scrub:1.1}
+  });
+
+  // ORB ZOOM IN ON SCROLL
+  gsap.to('.h-orb1',{scale:1.6,y:-120,
+    scrollTrigger:{trigger:'#hero',scroller:'[data-scroll-container]',
+      start:'top top',end:'bottom top',scrub:1.8}
+  });
+  gsap.to('.h-orb2',{scale:1.5,y:80,
+    scrollTrigger:{trigger:'#hero',scroller:'[data-scroll-container]',
+      start:'top top',end:'bottom top',scrub:2.2}
+  });
+
+  // ABOUT SIGNATURE ZOOM
+  gsap.fromTo('.ab-sig',{scale:1.1,opacity:0},{scale:1,opacity:1,
+    scrollTrigger:{trigger:'#about',scroller:'[data-scroll-container]',
+      start:'top 75%',end:'bottom 30%',scrub:1.2}
+  });
+
+  // SERVICES SECTION ZOOM IN
+  gsap.fromTo('.svc-grid',{scale:.95,opacity:.2},{scale:1,opacity:1,
+    scrollTrigger:{trigger:'#services',scroller:'[data-scroll-container]',
+      start:'top 70%',end:'top 20%',scrub:1}
+  });
+
+  // STAT COUNTER
+  ScrollTrigger.create({trigger:'.stats-row',scroller:'[data-scroll-container]',start:'top 80%',once:true,
+    onEnter:function(){
+      document.querySelectorAll('[data-cnt]').forEach(function(el){
+        var t=parseInt(el.dataset.cnt);
+        gsap.fromTo({v:0},{v:t},{duration:2,ease:'power2.out',
+          onUpdate:function(){el.textContent=Math.round(this.targets()[0].v)+'+'}
+        });
+      });
+    }
+  });
+
+  // NAV + PROGRESS + STT
+  loco.on('scroll',function(obj){
+    var sy=obj.scroll.y, lim=obj.limit.y;
+    document.getElementById('progress').style.width=(sy/lim*100)+'%';
+    document.getElementById('nav').classList.toggle('scrolled',sy>55);
+    document.getElementById('stt').classList.toggle('show',sy>400);
+  });
+
+  // SMOOTH ANCHORS
+  document.querySelectorAll('.sa').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var h=a.getAttribute('href');
+      if(h&&h.startsWith('#')){
+        e.preventDefault();
+        var el=document.querySelector(h);
+        if(el) loco.scrollTo(el,{offset:-75});
+      }
+    });
+  });
+
+  // PROJECT PREVIEW
+  var pv=document.getElementById('pv'),pvi=document.getElementById('pvi');
+  var pdata={'1':['#1a1206','#c9a84c','Zara Wellness'],'2':['#1a0c06','#c45c3a','Maadi Kitchen'],'3':['#060c1a','#4a7cbf','Apex Real Estate'],'4':['#12061a','#9a4abf','Luna Cosmetics'],'5':['#060f0a','#4abf7a','The Edit Magazine']};
+  document.querySelectorAll('.proj').forEach(function(p){
+    var d=pdata[p.dataset.p]||['#111','#c9a84c','Project'];
+    var bg=d[0],ac=d[1],name=d[2];
+    p.addEventListener('mouseenter',function(){
+      pvi.style.background='linear-gradient(135deg,'+bg+','+bg+'ee)';
+      pvi.innerHTML='<div style="font-family:\'JetBrains Mono\',monospace;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:'+ac+';margin-bottom:.4rem">Project</div><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.1rem;font-style:italic;color:rgba(247,243,236,.9)">'+name+'</div><div style="width:25px;height:1px;background:'+ac+';margin-top:.6rem"></div>';
+      pv.classList.add('show');
+    });
+    p.addEventListener('mouseleave',function(){pv.classList.remove('show')});
+    p.addEventListener('mousemove',function(e){
+      gsap.to(pv,{left:e.clientX+22,top:e.clientY-88,duration:.3,ease:'power2.out'});
+    });
+  });
+
+  ScrollTrigger.addEventListener('refresh',function(){loco.update()});
+  ScrollTrigger.refresh();
+}
+
+// HAMBURGER
+var ham=document.getElementById('ham'),mm=document.getElementById('mmenu');
+ham.addEventListener('click',function(){
+  ham.classList.toggle('open');
+  mm.classList.toggle('open');
+  document.body.style.overflow=mm.classList.contains('open')?'hidden':'';
+});
+document.querySelectorAll('.mm').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var h=a.getAttribute('href');
+    ham.classList.remove('open');mm.classList.remove('open');
+    document.body.style.overflow='';
+    setTimeout(function(){
+      var el=document.querySelector(h);
+      if(el&&loco) loco.scrollTo(el,{offset:-75});
+    },420);
+  });
+});
+
+// FORM SUBMIT
+function submitForm(e){
+  e.preventDefault();
+  var fn=document.getElementById('fn').value.trim();
+  var em=document.getElementById('em').value.trim();
+  var msg=document.getElementById('msg').value.trim();
+  var svc=document.getElementById('svc').value;
+  var btn=e.target;
+  if(!fn||!em||!msg||!svc){
+    btn.textContent='Please fill required fields';
+    btn.style.background='#b03a2e';btn.style.color='#fff';
+    setTimeout(function(){btn.textContent='Send Application \u2192';btn.style.background='';btn.style.color=''},2500);
+    return;
+  }
+  showTY();
+}
+
+function showTY(){
+  var ty=document.getElementById('ty');
+  ty.classList.add('show');
+  document.body.style.overflow='hidden';
+  spawnPts();
+  gsap.from('#ty > *:not(.ty-pts)',{y:45,opacity:0,duration:.9,stagger:.14,ease:'power3.out'});
+}
+
+function hideTY(){
+  var ty=document.getElementById('ty');
+  gsap.to(ty,{opacity:0,duration:.5,ease:'power2.in',onComplete:function(){
+    ty.classList.remove('show');ty.style.opacity='';
+    document.body.style.overflow='';
+    document.getElementById('cform').reset();
+  }});
+}
+
+function spawnPts(){
+  var c=document.getElementById('typts');c.innerHTML='';
+  var s=['\u2726','\u25C8','\u2605','\u25EF','\u25A6','\u2B21','\u2727','\u25C6'];
+  for(var i=0;i<18;i++){
+    var p=document.createElement('div');
+    p.style.cssText='position:absolute;left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;font-size:'+(0.7+Math.random()*1.3)+'rem;color:rgba(184,151,58,'+(0.04+Math.random()*.18)+');pointer-events:none';
+    p.textContent=s[Math.floor(Math.random()*s.length)];
+    c.appendChild(p);
+    gsap.fromTo(p,{y:80+Math.random()*60,opacity:0,rotation:Math.random()*60-30},
+      {y:-80-Math.random()*60,opacity:1,rotation:Math.random()*60-30,
+       duration:4+Math.random()*5,ease:'power1.out',delay:Math.random(),repeat:-1,yoyo:true});
+  }
+}
+
+function goTop(){if(loco) loco.scrollTo('top')}
+</script>
+</body>
+</html>
